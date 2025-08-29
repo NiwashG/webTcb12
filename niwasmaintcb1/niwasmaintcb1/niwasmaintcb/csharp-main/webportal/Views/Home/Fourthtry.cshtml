@@ -1,0 +1,490 @@
+﻿<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background-color: #fff;
+        
+    }
+
+    .slider-container {
+        margin-top: 100px;
+        display: flex;
+        overflow: hidden;
+        width: 100%;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .static-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+        background-color: #fcf9ec;
+        padding: 3em 2em;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        z-index: 1;
+        border-left: 6px solid #CBBA4F;
+    }
+
+        .static-card h2 {
+            color: #CBBA4F;
+            font-size: 1.5em;
+            margin-bottom: 0.5em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .static-card h1 {
+            font-size: 3.5em;
+            color: #333;
+            margin-bottom: 0.2em;
+            font-weight: 700;
+        }
+
+        .static-card p {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 1em;
+            color: #555;
+        }
+
+    .indicators {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 1em;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #CBBA4F;
+        background: white;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .dot.active {
+            background: #CBBA4F;
+        }
+
+    .static-card button {
+        background-color: #CBBA4F;
+        color: white;
+        border: none;
+        padding: 0.7em 2em;
+        font-size: 1.1em;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+        .static-card button:hover {
+            transform: scale(1.05);
+            background-color: #b9a83e;
+        }
+
+    .slider {
+        display: flex;
+        gap: 20px;
+        animation: scroll 30s linear infinite;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .slide {
+        min-width: 100vw;
+        height: 300px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .slide:hover img {
+            transform: scale(1.05);
+        }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(203, 186, 79, 0.6);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 2em;
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    .slide:hover .overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .overlay div:last-child {
+        font-size: 0.6em;
+        font-weight: normal;
+    }
+
+    @@keyframes scroll {
+        0%
+
+    {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(-200%);
+    }
+
+    75% {
+        transform: translateX(-300%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+    }
+
+    @@media (min-width: 768px) {
+        .slider-container
+
+    {
+        flex-wrap: nowrap;
+    }
+
+    .static-card {
+        flex: 0 0 350px;
+        max-width: 350px;
+        text-align: left;
+    }
+
+    .slider {
+        flex: 1;
+    }
+
+    .slide {
+        min-width: 400px;
+        height: 400px;
+    }
+
+    }
+
+    .get-started-btn {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #CBBA4F;
+        color: white;
+        border: none;
+        padding: 1em 2.5em;
+        font-size: 1.1em;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .get-started-btn:hover {
+        transform: scale(1.05);
+        background-color: #b9a83e;
+        box-shadow: 0 4px 15px rgba(203, 186, 79, 0.3);
+    }
+
+    .btn-subtitle {
+        font-size: 0.7em;
+        opacity: 0.9;
+        margin-top: 0.3em;
+    }
+
+    .dropdown-section {
+        display: none;
+        margin-top: 1.5em;
+        background: white;
+        border-radius: 10px;
+        padding: 1.5em;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #CBBA4F;
+    }
+
+    .dropdown-section.active {
+        display: block;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    .dropdown-title {
+        color: #CBBA4F;
+        font-size: 1.2em;
+        font-weight: 600;
+        margin-bottom: 0.5em;
+    }
+
+    .dropdown-text {
+        color: #555;
+        margin-bottom: 1em;
+        font-size: 0.95em;
+    }
+
+    .service-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 1.5em;
+    }
+
+    .service-list li {
+        color: #333;
+        padding: 0.5em 0;
+        font-size: 0.9em;
+        display: flex;
+        align-items: center;
+    }
+
+    .service-list li:before {
+        content: "→";
+        color: #CBBA4F;
+        margin-right: 0.5em;
+    }
+
+    .contact-link {
+        display: inline-block;
+        color: white;
+        background-color: #CBBA4F;
+        padding: 0.7em 1.5em;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 0.9em;
+        transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+        background-color: #b9a83e;
+        transform: translateX(5px);
+    }
+
+    @@keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+
+
+<div>
+    <div class="slider-container">
+        <div class="static-card">
+            <h2>Our reach</h2>
+            <h1>1000+</h1>
+            <p>Clients and customers</p>
+            <!-- <div class="indicators">
+                <div class="dot"></div>
+                <div class="dot active"></div>
+            </div> -->
+            <button onclick="toggleDropdown()" class="get-started-btn">
+                Start Your Financial Journey
+                <span class="btn-subtitle">Expert Guidance Awaits</span>
+            </button>
+
+            <div id="dropdown" class="dropdown-section">
+                <div class="dropdown-content">
+                    <p class="dropdown-title">Welcome to The Capital Box!</p>
+                    <p class="dropdown-text">Take the first step towards financial success. Our experts are ready to guide you through:</p>
+                    <ul class="service-list">
+                        <li>Wealth Management</li>
+                        <li>Tax Planning</li>
+                        <li>Investment Strategy</li>
+                        <li>Retirement Planning</li>
+                    </ul>
+                    <a href="/Contact" class="contact-link">Contact Us Now →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider">
+            <div class="slide">
+                <img src="~/lib/img1.jpg" />
+                <div class="overlay">
+                    <div>Wealth</div>
+                    <div>Management</div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="~/lib/img2.jpg" />
+                <div class="overlay">
+                    <div>Taxation</div>
+                    <div>Corporate</div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="~/lib/img3.jpg" />
+                <div class="overlay">
+                    <div>Audit</div>
+                    <div>Assurance</div>
+                </div>
+            </div>
+               <div class="slide">
+                <img src="~/lib/img2.jpg" />
+                <div class="overlay">
+                    <div>Taxation</div>
+                    <div>Corporate</div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="~/lib/img3.jpg" />
+                <div class="overlay">
+                    <div>Audit</div>
+                    <div>Assurance</div>
+                </div>
+            </div>
+               <div class="slide">
+                <img src="~/lib/img2.jpg" />
+                <div class="overlay">
+                    <div>Taxation</div>
+                    <div>Corporate</div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="~/lib/img3.jpg" />
+                <div class="overlay">
+                    <div>Audit</div>
+                    <div>Assurance</div>
+                </div>
+            </div>
+               <div class="slide">
+                <img src="~/lib/img3.jpg" />
+                <div class="overlay">
+                    <div>Audit</div>
+                    <div>Assurance</div>
+                </div>
+            </div>
+               <div class="slide">
+                <img src="~/lib/img3.jpg" />
+                <div class="overlay">
+                    <div>Audit</div>
+                    <div>Assurance</div>
+                </div>
+            </div>
+
+             <div class="slide">
+                <img src="~/lib/img1.jpg" />
+                <div class="overlay">
+                    <div>Investment</div>
+                    <div>Planning</div>
+                </div>
+            </div>
+
+             <div class="slide">
+                <img src="~/lib/img1.jpg" />
+                <div class="overlay">
+                    <div>Investment</div>
+                    <div>Planning</div>
+                </div>
+            </div>
+
+            <!-- Repeating for infinite loop feel -->
+            <div class="slide">
+                <img src="~/lib/img1.jpg" />
+                <div class="overlay">
+                    <div>Investment</div>
+                    <div>Planning</div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="~/lib/img2.jpg" />
+                <div class="overlay">
+                    <div>Risk</div>
+                    <div>Analysis</div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="~/lib/img3.jpg" />
+                <div class="overlay">
+                    <div>Financial</div>
+                    <div>Freedom</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Count-up logic
+    let hasCounted = false;
+    const numberElement = document.querySelector(".static-card h1");
+
+    function isInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return (
+            rect.top >= 0 &&
+            rect.bottom <= (window.innerHeight || document.documentElement.clientHeight)
+        );
+    }
+
+    function countUp(el, end) {
+        let current = 0;
+        const increment = Math.ceil(end / 100);
+        const interval = setInterval(() => {
+            current += increment;
+            if (current >= end) {
+                current = end;
+                clearInterval(interval);
+            }
+            el.textContent = current + "+";
+        }, 20);
+    }
+
+    window.addEventListener("scroll", () => {
+        if (!hasCounted && isInViewport(numberElement)) {
+            countUp(numberElement, 1000);
+            hasCounted = true;
+        }
+    });
+
+    // Pagination dot control
+    const dots = document.querySelectorAll('.dot');
+    const slider = document.querySelector('.slider');
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            slider.style.animation = 'none';
+            slider.style.transform = `translateX(-${index * 100}vw)`;
+            dots.forEach(d => d.classList.remove('active'));
+            dot.classList.add('active');
+        });
+    });
+
+    function toggleDropdown() {
+        const dropdown = document.getElementById('dropdown');
+        dropdown.classList.toggle('active');
+    }
+</script>

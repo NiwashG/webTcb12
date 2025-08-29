@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="relative bg-gray-900 text-white">
+    <!-- Hero background image with responsive handling -->
+    <img alt="Office meeting with people working on laptops"
+         class="w-full h-screen object-cover opacity-50 transform -scale-x-100"
+         src="~/lib/firstimg.jpg" />
+
+    <!-- Dark overlay for better text readability -->
+    <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+
+    <!-- Hero content with improved responsive layout -->
+    <div class="absolute inset-0 flex flex-col justify-center items-start p-4 sm:p-8 md:p-16 lg:p-20">
+        <div class="max-w-[90%] md:max-w-[80%] lg:max-w-[70%]">
+            <p class="text-[#CBBA4F] text-sm sm:text-base md:text-lg mb-2 font-medium">
+                MONEY AND PEACE TOGETHER
+            </p>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-3 md:mb-4">
+                We are your personal <br class="hidden sm:block" />
+                CFO - <span class="text-[#CBBA4F]">Taxation</span>
+            </h2>
+            <p class="text-base sm:text-lg md:text-xl mb-6 max-w-xl">
+                We have helped hundreds of clients realize their financial
+                goals. Our services have provided them with time they
+                can enjoy with their families without worrying.
+            </p>
+            <a class="inline-block bg-[#CBBA4F] hover:bg-[#b5a440] text-gray-900 px-5 py-2.5 sm:px-6 sm:py-3 rounded text-sm sm:text-base md:text-lg font-bold transition-colors duration-200" 
+               asp-controller="Contact" asp-action="Index">
+                Get Finance Advice &gt;
+            </a>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+    </div>
+</section>
+
+<style>
+    /* Fix for iOS vh issue */
+    @@supports (-webkit-touch-callout: none) {
+        section {
+            height: -webkit-fill-available;
+        }
+    }
+    
+    /* Add animation for the hero section */
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .absolute.inset-0.flex h2 {
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    .absolute.inset-0.flex p {
+        animation: fadeIn 0.8s ease-out 0.2s forwards;
+        opacity: 0;
+        animation-fill-mode: forwards;
+    }
+    
+    .absolute.inset-0.flex a {
+        animation: fadeIn 0.8s ease-out 0.4s forwards;
+        opacity: 0;
+        animation-fill-mode: forwards;
+    }
+</style>

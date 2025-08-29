@@ -1,0 +1,299 @@
+﻿<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+    body {
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .gold {
+        color: #CBBA4F;
+    }
+
+    .bg-gold {
+        background-color: #CBBA4F;
+    }
+
+    .border-gold {
+        border-color: #CBBA4F;
+    }
+
+    .hover\:gold-dark:hover {
+        color: #b5a440;
+    }
+
+    .hover\:bg-gold-dark:hover {
+        background-color: #b5a440;
+    }
+    
+    /* Fixed header scroll effects */
+    .header-fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+    
+    .header-scrolled {
+        background-color: rgba(17, 24, 39, 0.95);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Enhanced responsive styles */
+    @@media (max-width: 1023px) {
+        .mobile-menu-active {
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .logo-container {
+            max-width: 75%;
+        }
+        
+        .mobile-menu-full {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+    }
+    
+    /* Extra small devices */
+    @@media (max-width: 360px) {
+        .logo-text h1 {
+            font-size: 0.75rem;
+        }
+        
+        .logo-text p {
+            font-size: 0.65rem;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+    
+    /* Animation for mobile menu */
+    .mobile-menu-enter {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    
+    .mobile-menu-enter-active {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.3s, transform 0.3s;
+    }
+    
+    .mobile-menu-exit {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .mobile-menu-exit-active {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s, transform 0.3s;
+    }
+</style>
+
+<div class="bg-gray-900 text-white">
+    <!-- Navbar -->
+    <header id="main-header" class="header-fixed bg-transparent">
+        <div class="flex justify-between items-center px-3 sm:px-4 md:px-6 py-2 sm:py-3 md:py-4">
+            <!-- Logo -->
+            <div class="flex items-center logo-container">
+                <img src="~/lib/logo.png" width="50" height="50" alt="Logo" class="mr-2 md:mr-3 logo-img" />
+                <div class="logo-text">
+                    <h1 class="text-sm md:text-lg font-bold whitespace-nowrap">THE CAPITAL BOX</h1>
+                    <p class="text-xs md:text-sm whitespace-nowrap">UNCOMMON MONEY FOR COMMON MAN</p>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex space-x-4 xl:space-x-6 items-center relative">
+                <a class="hover:gold-dark transition-colors text-sm xl:text-base" asp-controller="Home" asp-action="Index">HOME</a>
+                <a class="hover:gold-dark transition-colors text-sm xl:text-base" asp-controller="About" asp-action="Index">ABOUT</a>
+
+                <!-- Services Toggle -->
+                <div class="relative group">
+                    <button 
+                        onclick="toggleServices()" 
+                        class="hover:gold-dark focus:outline-none transition-colors peer text-sm xl:text-base">
+                        SERVICES
+                    </button>
+                    <!-- Dropdown Box -->
+                    <div id="servicesDropdown" 
+                         class="hidden absolute top-full left-0 mt-2 w-64 bg-white text-gray-900 rounded-lg shadow-lg z-50 transform opacity-0 scale-95 transition-all duration-200">
+                        <ul class="p-4 space-y-2">
+                            <li>
+                                <a asp-controller="Tax" asp-action="Index" class="block py-2 hover:text-[#CBBA4F] transition-colors">Tax Solutions</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Retirement" asp-action="Index" class="block py-2 hover:text-[#CBBA4F] transition-colors">Retirement Solutions</a>
+                            </li>
+                            <li>
+                                <a asp-controller="Networking" asp-action="Index" class="block py-2 hover:text-[#CBBA4F] transition-colors">Networking Solutions</a>
+                            </li>
+                            <li>
+                                <a class="block py-2 hover:text-[#CBBA4F] transition-colors" asp-controller="Risk" asp-action="Index">Risk Management</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <a class="hover:gold-dark transition-colors text-sm xl:text-base" asp-controller="Contact" asp-action="Index">CONTACT</a>
+                <a asp-controller="Careers" asp-action="Index"
+                   class="border border-gold text-[#CBBA4F] hover:bg-gold-dark hover:text-white px-4 py-2 rounded transition-colors text-sm xl:text-base">
+                    CAREERS
+                </a>
+            </nav>
+
+            <!-- Hamburger -->
+            <button id="menu-btn" class="lg:hidden text-white text-xl focus:outline-none p-2 transition-colors hover:bg-gray-800 rounded-md">
+                <i id="menu-icon" class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Dropdown below navbar) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-900 bg-opacity-95 text-center py-5 space-y-4 mobile-menu-full mobile-menu-enter">
+            <div class="px-4 py-2">
+                <a class="block py-3 hover:gold-dark border-b border-gray-800 transition-colors" asp-controller="Home" asp-action="Index">HOME</a>
+                <a class="block py-3 hover:gold-dark border-b border-gray-800 transition-colors" asp-controller="About" asp-action="Index">ABOUT</a>
+                
+                <!-- Mobile Services Dropdown -->
+                <div class="relative py-3 border-b border-gray-800">
+                    <div class="flex items-center justify-center">
+                        <button 
+                            onclick="toggleMobileServices()" 
+                            class="flex items-center justify-between w-full hover:gold-dark focus:outline-none transition-colors text-center">
+                            <div class="w-6"></div> <!-- Empty space for alignment -->
+                            <span class="flex-grow text-center">SERVICES</span>
+                            <div class="w-6 flex justify-end">
+                                <i id="services-icon" class="fas fa-chevron-down text-sm transition-transform duration-200"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="mobileServicesDropdown" class="hidden bg-gray-800 rounded-lg mt-2 mx-auto">
+                        <div class="py-2 text-center">
+                            <a asp-controller="Tax" asp-action="Index" class="block hover:text-[#CBBA4F] px-4 py-3 transition-colors">Tax Solutions</a>
+                            <a asp-controller="Retirement" asp-action="Index" class="block hover:text-[#CBBA4F] px-4 py-3 transition-colors">Retirement Solutions</a>
+                            <a asp-controller="Networking" asp-action="Index" class="block hover:text-[#CBBA4F] px-4 py-3 transition-colors">Networking Solutions</a>
+                            <a asp-controller="Risk" asp-action="Index" class="block hover:text-[#CBBA4F] px-4 py-3 transition-colors">Risk Management</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="block py-3 hover:gold-dark border-b border-gray-800 transition-colors" asp-controller="Contact" asp-action="Index">CONTACT</a>
+                
+                <div class="py-4">
+                    <a asp-controller="Careers" asp-action="Index" 
+                       class="inline-block border border-gold text-[#CBBA4F] hover:bg-gold-dark hover:text-white px-6 py-2 rounded transition-colors">
+                        CAREERS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+</div>
+
+<!-- Scripts -->
+<script>
+    // Fixed header on scroll with size adjustment
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('main-header');
+        if (window.scrollY > 10) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        document.body.classList.toggle('mobile-menu-active');
+        
+        // Toggle menu icon and animation
+        if (mobileMenu.classList.contains('hidden')) {
+            menuIcon.classList.remove('fa-times');
+            menuIcon.classList.add('fa-bars');
+            mobileMenu.classList.remove('mobile-menu-enter-active');
+            mobileMenu.classList.add('mobile-menu-exit-active');
+        } else {
+            menuIcon.classList.remove('fa-bars');
+            menuIcon.classList.add('fa-times');
+            mobileMenu.classList.add('mobile-menu-enter-active');
+            mobileMenu.classList.remove('mobile-menu-exit-active');
+        }
+    });
+
+    function toggleServices() {
+        const dropdown = document.getElementById("servicesDropdown");
+        dropdown.classList.toggle("hidden");
+        
+        if (!dropdown.classList.contains("hidden")) {
+            dropdown.classList.remove("opacity-0", "scale-95");
+            dropdown.classList.add("opacity-100", "scale-100");
+        } else {
+            dropdown.classList.add("opacity-0", "scale-95");
+            dropdown.classList.remove("opacity-100", "scale-100");
+        }
+    }
+
+    function toggleMobileServices() {
+        const dropdown = document.getElementById("mobileServicesDropdown");
+        const servicesIcon = document.getElementById("services-icon");
+        dropdown.classList.toggle("hidden");
+        
+        // Rotate the chevron icon
+        if (dropdown.classList.contains('hidden')) {
+            servicesIcon.style.transform = 'rotate(0deg)';
+        } else {
+            servicesIcon.style.transform = 'rotate(180deg)';
+        }
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', function (event) {
+        const dropdown = document.getElementById("servicesDropdown");
+        const mobileDropdown = document.getElementById("mobileServicesDropdown");
+        
+        // Don't close if clicking on the SERVICES button or within dropdown
+        if (!event.target.closest('[onclick="toggleServices()"]') && 
+            !dropdown.contains(event.target)) {
+            dropdown.classList.add("hidden");
+        }
+        
+        // Don't close if clicking on the mobile SERVICES button or within mobile dropdown
+        if (!event.target.closest('[onclick="toggleMobileServices()"]') && 
+            !mobileDropdown.contains(event.target)) {
+            mobileDropdown.classList.add("hidden");
+            document.getElementById("services-icon").style.transform = 'rotate(0deg)';
+        }
+    });
+    
+    // Handle resize events to reset mobile menu state
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 1024 && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('fa-times');
+            menuIcon.classList.add('fa-bars');
+            document.body.classList.remove('mobile-menu-active');
+        }
+    });
+</script>

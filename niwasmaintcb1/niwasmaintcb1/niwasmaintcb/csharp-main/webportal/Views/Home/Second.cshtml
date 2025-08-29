@@ -1,0 +1,97 @@
+﻿<div class="bg-white text-gray-800">
+    <div class="max-w-screen-xl mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row">
+            <!-- Left Column -->
+            <div class="lg:w-1/2 w-full px-4 mb-10 lg:mb-0">
+                <h2 class="text-yellow-600 text-base md:text-lg font-semibold">Services</h2>
+                <h1 class="text-2xl md:text-3xl font-bold mt-2">Why Select Us?</h1>
+                <p class="text-gray-600 mt-2 text-sm md:text-base">Expert Risk management consultations</p>
+
+                <div class="mt-8 space-y-6">
+                    <!-- Personalized Analysis Card -->
+                    <div class="flex items-start bg-white border border-yellow-600 p-4 rounded-lg shadow-md">
+                        <i class="fas fa-user-shield text-yellow-600 text-xl md:text-2xl mr-4 mt-1"></i>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">Personalized Analysis</h3>
+                            <p class="text-gray-600 text-sm md:text-base">Thorough analysis of your unique personal risk profile and financial needs.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tailor Made Solutions Card -->
+                    <div class="flex items-start bg-white border border-yellow-600 p-4 rounded-lg shadow-md">
+                        <i class="fas fa-cogs text-yellow-600 text-xl md:text-2xl mr-4 mt-1"></i>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">Tailor Made Solutions</h3>
+                            <p class="text-gray-600 text-sm md:text-base">Specific options and recommendations for strengthening your financial stature.</p>
+                        </div>
+                    </div>
+
+                    <!-- Experienced Experts Card -->
+                    <div class="flex items-start bg-white border border-yellow-600 p-4 rounded-lg shadow-md">
+                        <i class="fas fa-users text-yellow-600 text-xl md:text-2xl mr-4 mt-1"></i>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold">Experienced Experts</h3>
+                            <p class="text-gray-600 text-sm md:text-base">Get the best advice from young yet experienced and talented advisors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="lg:w-1/2 w-full px-4 flex flex-col items-center">
+                <!-- Image -->
+                <div class="relative w-full max-w-md">
+                    <img alt="Financial expert" class="w-full rounded-lg shadow-md object-cover" src="/lib/manimagE.jpg" />
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="mt-8 text-center w-full">
+                    <h2 class="text-yellow-600 text-base md:text-lg font-semibold">Welcome to TCB</h2>
+                    <h1 class="text-2xl md:text-3xl font-bold mt-2">We Always Fight For You to Win The Financial Battle</h1>
+                    <p class="text-gray-600 mt-2 text-sm md:text-base">We partner with clients in long-term, trusted financial advisory relationships.</p>
+
+                    <!-- Buttons & Content -->
+                    <div class="mt-6 space-y-4">
+                        <!-- Mission -->
+                        <button onclick="toggleContent('mission-content')" class="bg-yellow-600 text-white px-4 py-2 rounded-lg shadow-md w-full hover:bg-yellow-700 transition">
+                            Our Mission
+                        </button>
+                        <div id="mission-content" class="hidden-content text-gray-600 bg-gray-50 p-4 rounded-lg mt-2 text-sm md:text-base">
+                            Our mission is to help individuals, families, and small businesses embrace the responsibilities of living their goals and dreams...
+                        </div>
+
+                        <!-- Vision -->
+                        <button onclick="toggleContent('vision-content')" class="bg-yellow-600 text-white px-4 py-2 rounded-lg shadow-md w-full hover:bg-yellow-700 transition">
+                            Our Vision
+                        </button>
+                        <div id="vision-content" class="hidden-content text-gray-600 bg-gray-50 p-4 rounded-lg mt-2 text-sm md:text-base">
+                            Our vision is to be the most trusted financial advisory firm, recognized for our integrity and expertise...
+                        </div>
+
+                        <!-- Value -->
+                        <button onclick="toggleContent('value-content')" class="bg-yellow-600 text-white px-4 py-2 rounded-lg shadow-md w-full hover:bg-yellow-700 transition">
+                            Our Value
+                        </button>
+                        <div id="value-content" class="hidden-content text-gray-600 bg-gray-50 p-4 rounded-lg mt-2 text-sm md:text-base">
+                            We value integrity, transparency, and personalized service. We believe in building lasting relationships...
+                        </div>
+                    </div>
+
+                    <!-- Experience badge -->
+                    <div class="mt-6 bg-yellow-600 text-white px-4 py-2 rounded-lg shadow-md inline-block text-sm md:text-base">
+                        4 Years of Experience
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleContent(contentId) {
+        const content = document.getElementById(contentId);
+        const all = document.querySelectorAll('.hidden-content');
+        all.forEach(el => el.style.display = "none");
+        content.style.display = (content.style.display === "block") ? "none" : "block";
+    }
+</script>

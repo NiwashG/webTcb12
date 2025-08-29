@@ -1,0 +1,62 @@
+﻿<div class="new-component mx-auto my-10 px-4 py-6 sm:px-6 md:px-8 lg:px-10 border-4 border-[#CBBA4F] rounded-xl font-montserrat text-base sm:text-lg leading-relaxed bg-white
+w-full max-w-[95%] sm:max-w-[700px] md:max-w-[900px] lg:max-w-[1250px]
+transition-all duration-300 ease-in-out">
+    <div class="w-full">
+        <h1 class="text-2xl sm:text-3xl font-bold mb-6">We also can answer your questions, including:</h1>
+
+        <ul class="space-y-4">
+            <li>
+                <button onclick="toggleAnswer('answer1')" class="text-left w-full font-semibold text-black hover:text-[#CBBA4F]">
+                    Can I retire early?
+                </button>
+                <p id="answer1" class="mt-1 text-gray-600 hidden">
+                    This depends on your current savings, income sources, and financial goals. We can help analyze your plan.
+                </p>
+            </li>
+            <li>
+                <button onclick="toggleAnswer('answer2')" class="text-left w-full font-semibold text-black hover:text-[#CBBA4F]">
+                    Are my investments working hard enough?
+                </button>
+                <p id="answer2" class="mt-1 text-gray-600 hidden">
+                    We'll review your portfolio performance and suggest optimizations if needed.
+                </p>
+            </li>
+            <li>
+                <button onclick="toggleAnswer('answer3')" class="text-left w-full font-semibold text-black hover:text-[#CBBA4F]">
+                    What's a good approach for college savings?
+                </button>
+                <p id="answer3" class="mt-1 text-gray-600 hidden">
+                    Options like 529 plans, custodial accounts, and more—we'll tailor a solution to your family’s needs.
+                </p>
+            </li>
+            <li>
+                <button onclick="toggleAnswer('answer4')" class="text-left w-full font-semibold text-black hover:text-[#CBBA4F]">
+                    What are the elements of a sound estate strategy?
+                </button>
+                <p id="answer4" class="mt-1 text-gray-600 hidden">
+                    It includes wills, trusts, beneficiary designations, powers of attorney, and tax planning.
+                </p>
+            </li>
+            <li>
+                <button onclick="toggleAnswer('answer5')" class="text-left w-full font-semibold text-black hover:text-[#CBBA4F]">
+                    Do I have enough life insurance for my family?
+                </button>
+                <p id="answer5" class="mt-1 text-gray-600 hidden">
+                    We'll calculate your needs based on income, debts, education, and future family expenses.
+                </p>
+            </li>
+        </ul>
+
+        <p class="mt-6">
+            Our experienced professionals have helped many people just like you with similar issues and concerns.
+            We can help you create an approach that is designed to address your individual situation.
+        </p>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle("hidden");
+    }
+</script>

@@ -1,0 +1,128 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="about-section-two-wrapper">
+    <div class="container">
+        <div class="left-box"></div>
+
+        <img src="~/lib/re3.jpeg" alt="Above Box Image" class="image-box" />
+
+        <div class="text-section fade-in">
+            <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 20px;">We Can Help you address:</h2>
+            <ul style="list-style-type: disc; padding-left: 20px; margin-bottom: 20px;">
+            <li> Investing principles and strategies </li>
+               <li>Retirement investing and distribution strategies</li>
+              <li>Estate conservation issues</li>
+               <li>Risk management analysis</li>
+                <!-- <li>Direct and Indirect Tax Advisory</li>
+                <li>International Tax and Transfer Pricing Solutions</li>
+                <li>GST Transition and Compliance</li>
+                <li>Business Setup in India and Overseas</li>
+                <li>Corporate Structuring and Transaction Advisory</li> -->
+                <!-- <p>Our mission is to understand your values, empower you through education and tools, and help you define
+                 your ambitions clearly. We take the stress out of financial management, so you can enjoy life’s journey and
+                  fulfill your unique purpose.
+                 We are your calm guide, navigating you through the uncertainties of financial planning and helping 
+                 you build a future full of possibilities.</p> -->
+            </ul>
+            <!-- <p style="margin-top: 10px;">Trust TCB to make tax management simpler, smarter, and aligned with your business goals.</p> -->
+        </div>
+
+    </div>
+</div>
+<style>
+    .about-section-two-wrapper {
+        margin-top: 100px; /* Added space below hero */
+    }
+
+        .about-section-two-wrapper .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .about-section-two-wrapper .image-box {
+            position: absolute;
+            top: 50px;
+            left: 120px;
+            width: 400px;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: all 0.3s ease;
+            background-color: rgba(203, 186, 79, 0.6); /* yellow color with 60% opacity */
+        }
+
+
+        .about-section-two-wrapper .left-box {
+            width: 300px;
+            height: 600px;
+            margin-top: 150px;
+            margin-left: 120px;
+            background-color: #CBBA4F;
+        }
+
+        .about-section-two-wrapper .text-section {
+            position: absolute;
+            top: 50px;
+            left: 520px;
+            width: 870px;
+            height: 500px;
+            padding: 100px 20px 20px 20px;
+            border: 5px solid #CBBA4F;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+            background-color: white;
+            box-sizing: border-box;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+            .about-section-two-wrapper .image-box:hover,
+            .about-section-two-wrapper .text-section:hover {
+                transform: scale(1.02);
+            }
+
+        /* Animation */
+        .about-section-two-wrapper .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeSlideUp 1s ease-out forwards;
+        }
+
+    @@keyframes fadeSlideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @@media screen and (max-width: 1024px) {
+        .about-section-two-wrapper .image-box, .about-section-two-wrapper .text-section {
+            position: static;
+            width: 90%;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .about-section-two-wrapper .text-section {
+            border-width: 3px;
+            padding: 20px;
+        }
+
+        .about-section-two-wrapper .left-box {
+            display: none;
+        }
+
+        .about-section-two-wrapper .container {
+            height: auto;
+            margin-top: 200px;
+            padding: 20px 0;
+        }
+    }
+</style>

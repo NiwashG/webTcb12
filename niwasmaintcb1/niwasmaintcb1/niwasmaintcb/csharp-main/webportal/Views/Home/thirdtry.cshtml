@@ -1,0 +1,75 @@
+﻿<!-- Include Alpine.js CDN for toggle functionality -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<div class="bg-white text-gray-900">
+    <div class="flex flex-col lg:flex-row">
+        <!-- Image Section - 40% -->
+        <div class="relative lg:w-[40%] h-[500px] lg:h-[700px]">
+            <img alt="A confident man in a suit with arms crossed"
+                 class="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-105"
+                 src="~/lib/manimagE.jpg" />
+            <div class="absolute top-0 left-0 p-4 text-white">
+                <!-- Top overlay (optional) -->
+            </div>
+            <div class="absolute bottom-0 left-0 p-4 text-white"
+                 style="background-color: #CBBA4F;">
+                4 Years of Experience
+            </div>
+        </div>
+
+        <!-- Content Section - 60% -->
+        <div class="lg:w-[60%] p-8 flex flex-col justify-center">
+            <h1 class="text-xl mb-4" style="color: #CBBA4F;">Welcome to TCB</h1>
+            <h2 class="text-4xl font-bold mb-4">
+                We Always Fight For You to Win The Financial Battle in all life stages.
+            </h2>
+            <p class="text-lg mb-8">
+                We partner with clients in long-term, trusted financial advisory relationships.
+            </p>
+
+            <!-- Toggleable Section -->
+            <div x-data="{ tab: 'mission' }" class="bg-gray-100 p-6 rounded-lg shadow-md transition-all duration-500">
+                <!-- Buttons -->
+                <div class="flex mb-4 space-x-2">
+                    <button class="py-2 px-4 rounded-lg transform transition duration-300 hover:scale-105"
+                            :class="tab === 'mission' ? 'text-white' : 'text-[#CBBA4F]'"
+                            :style="tab === 'mission' ? 'background-color: #CBBA4F;' : 'border: 1px solid #CBBA4F;'"
+                            @@click="tab = 'mission'">
+                        Our Mission
+                    </button>
+                    <button class="py-2 px-4 rounded-lg transform transition duration-300 hover:scale-105"
+                            :class="tab === 'vision' ? 'text-white' : 'text-[#CBBA4F]'"
+                            :style="tab === 'vision' ? 'background-color: #CBBA4F;' : 'border: 1px solid #CBBA4F;'"
+                            @@click="tab = 'vision'">
+                        Our Vision
+                    </button>
+                    <button class="py-2 px-4 rounded-lg transform transition duration-300 hover:scale-105"
+                            :class="tab === 'value' ? 'text-white' : 'text-[#CBBA4F]'"
+                            :style="tab === 'value' ? 'background-color: #CBBA4F;' : 'border: 1px solid #CBBA4F;'"
+                            @@click="tab = 'value'">
+                        Our Value
+                    </button>
+                </div>
+
+                <!-- Animated Content -->
+                <div class="text-gray-700 min-h-[100px]">
+                    <template x-if="tab === 'mission'" x-transition:enter="transition-opacity duration-500 ease-in-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                        <p>
+                            Our mission is to help individuals, families, and small businesses embrace the responsibilities of living their goals and dreams by designing, implementing, and monitoring financial strategies consistent with their core values.
+                        </p>
+                    </template>
+                    <template x-if="tab === 'vision'" x-transition:enter="transition-opacity duration-500 ease-in-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                        <p>
+                            Our vision is to become the most trusted partner in financial success, creating a future where every individual feels confident and empowered in their financial journey.
+                        </p>
+                    </template>
+                    <template x-if="tab === 'value'" x-transition:enter="transition-opacity duration-500 ease-in-out" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+                        <p>
+                            Our values are rooted in integrity, transparency, and personalized service. We believe in doing what's best for our clients—always.
+                        </p>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,131 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Tailwind & Font Config -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            gold: '#CBBA4F',
+          },
+        }
+      }
+    }
+</script>
+
+<!-- Main Component -->
+<div class="font-montserrat px-6 py-10 bg-white max-w-6xl mx-auto">
+    <h1 class="text-3xl font-bold mb-4 text-black">Current Opening</h1>
+    <span class="inline-block bg-gold text-white text-sm font-semibold px-3 py-1 rounded-full mb-6">
+        Service Desk Analyst
+    </span>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-4 mt-4 text-sm text-black font-semibold border-b border-gold mb-6">
+        <span class="cursor-pointer pb-1 border-b-2" onclick="showTab('job')" id="tab-job">Job Description</span>
+        <span class="cursor-pointer pb-1 border-b-2 border-transparent hover:border-gold" onclick="showTab('workflow')" id="tab-workflow">Hiring Workflow</span>
+        <span class="cursor-pointer pb-1 border-b-2 border-transparent hover:border-gold text-gold" onclick="showTab('eligibility')" id="tab-eligibility">Eligibility Criteria</span>
+        <span class="cursor-pointer pb-1 border-b-2 border-transparent hover:border-gold" onclick="showTab('questions')" id="tab-questions">Additional Questions</span>
+    </div>
+
+    <!-- Tab Contents -->
+    <div id="content-job" class="hidden">
+        <p class="text-gray-800 leading-relaxed text-base">
+            Service Desk Analyst – Provide technical support. Help resolve customers' technical problems via email, phone & web platform.
+            If you thrive in a dynamic, collaborative workplace, this company provides an environment where you'll be challenged and inspired every single day.
+            <span id="dots">...</span>
+            <span id="more" class="hidden">
+                <br><br>
+                <strong>Key Responsibilities:</strong>
+                <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-700">
+                    <li>Communicate with internal users to resolve issues via calls, tickets, or remote tools.</li>
+                    <li>Basic troubleshooting of systems, software, and hardware.</li>
+                    <li>Install/configure basic software like Outlook, VPNs, printers, and endpoint tools.</li>
+                    <li>Perform hardware-related tasks: cable replacement, LAN ports, docking stations, etc.</li>
+                    <li>Manage file shares, reset passwords, and monitor system access like AD, VPN, SharePoint.</li>
+                    <li>Document SOPs, update technical manuals, and maintain a knowledge base.</li>
+                    <li>Support employee onboarding/offboarding processes.</li>
+                    <li>Coordinate with other tech teams to escalate unresolved issues.</li>
+                    <li>Contribute to patching and compliance activities.</li>
+                </ul>
+                <br>
+                <div>
+  <div id="moreContent" class="hidden">
+    <strong>Required Skills:</strong>
+    <ul class="list-disc pl-6 mt-2 text-gray-700">
+        <li>Good communication and confidence when dealing with internal/external stakeholders.</li>
+        <li>Strong technical and problem-solving abilities.</li>
+        <li>Attention to detail and accuracy.</li>
+        <li>Flexible, reliable, and articulate.</li>
+        <li>Ability to manage time and handle workload efficiently.</li>
+        <li>Motivated self-starter with a desire to grow.</li>
+    </ul>
+    <br>
+    <strong>Qualifications:</strong><br>
+    • CCNA and CCNP certifications are a plus.<br>
+    <strong>Eligible Streams:</strong> BCA / MCA
+  </div>
+
+  <button onclick="toggleMore()" class="mt-2 text-gold hover:underline font-semibold block" id="toggleButton">
+    Show More
+  </button>
+</div>
+
+    </div>
+
+    <div id="content-workflow" class="hidden">
+        <p class="text-gray-700">Hiring workflow details will go here (add as needed).</p>
+    </div>
+
+    <div id="content-eligibility" class="">
+        <p class="text-gray-800"><strong>Experience:</strong> 0–1 year</p>
+        <p class="text-gray-800"><strong>Qualification:</strong> B.Tech / MCA</p>
+    </div>
+
+    <div id="content-questions" class="hidden">
+        <h2 class="text-gray-700">Infrastructure Pre-requisties</h2>
+        <li>Laptop - i3 or i5 with minimum 2 GB ram and 500 GB ROM</li>
+         <li>Wi-Fi connection or Good internet Connection</li>
+         <li> Android Phone.</li>
+    </div>
+</div>
+
+<!-- Script Logic -->
+<script>
+    const tabs = ['job', 'workflow', 'eligibility', 'questions'];
+
+    function showTab(selected) {
+      tabs.forEach(tab => {
+        document.getElementById(`content-${tab}`).classList.add('hidden');
+        document.getElementById(`tab-${tab}`).classList.remove('border-gold', 'text-gold');
+      });
+
+      document.getElementById(`content-${selected}`).classList.remove('hidden');
+      document.getElementById(`tab-${selected}`).classList.add('border-gold', 'text-gold');
+    }
+
+ function toggleMore() {
+  const moreContent = document.getElementById("moreContent");
+  const toggleButton = document.getElementById("toggleButton");
+
+  if (moreContent.classList.contains("hidden")) {
+    moreContent.classList.remove("hidden");
+    toggleButton.textContent = "Show Less";
+  } else {
+    moreContent.classList.add("hidden");
+    toggleButton.textContent = "Show More";
+  }
+}
+
+    // Default Tab
+    showTab('job');
+</script>

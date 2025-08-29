@@ -1,0 +1,84 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Font and Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<!-- Custom Font Config -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    montserrat: ['Montserrat', 'sans-serif'],
+                },
+                colors: {
+                    gold: '#CBBA4F',
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 1s ease-out forwards;
+    }
+</style>
+
+<!-- Main Component -->
+<div class="flex justify-center items-center min-h-screen bg-white font-montserrat px-4 ">
+    <div class="flex flex-col md:flex-row items-start md:space-x-8 w-full max-w-7xl">
+
+        <!-- Right Side - Image and Overlay (Moved from left to right) -->
+     <div class="relative w-full h-[70vh] md:h-[70vh] lg:h-[70vh]">
+  <!-- Background Image -->
+  <img 
+    alt="Background" 
+    src="~/lib/aboutimg3.jpg" 
+    class="w-full h-full object-cover rounded-xl" 
+  />
+<!-- 
+  <img 
+    alt="Background" 
+    src="~/lib/aboutimg3.jpg" 
+    class="w-full h-64 sm:h-72 md:h-80 lg:h-96 object-cover rounded-xl" 
+  /> -->
+
+
+            <!-- Yellow overlay -->
+            <div class="absolute top-6 left-6 w-[95%] h-[90%] bg-[#CBBA4F] bg-opacity-75 rounded-lg flex items-center justify-center p-4 sm:p-6 transition duration-300 ease-in-out hover:scale-[1.01]">
+                <div class="text-black font-semibold leading-relaxed">
+                    <p class="text-base sm:text-lg md:text-xl text-alig text-center">Plan Today, Relax Tomorrow!</p>
+                    <ul class="list-disc pl-4 sm:pl-5 mt-2 space-y-1 text-xs sm:text-sm md:text-base font-size-25px">
+                        <!-- <li>TCB is the world's fastest network of audit, tax and consulting firms</li>
+                        <li>TCB in India is consistently growing in India</li>
+                        <li>Extensive experience in advisory, tax and accounting matters across various sectors</li>
+                        <li>Dedicated team of highly qualified, experienced and trained professionals</li> -->
+                        <p>Our experienced professionals have guided many individuals like you to create customized retirement plans.
+                         Let us help you build a strategy tailored to your unique needs, ensuring a secure and fulfilling retirement.</p>
+
+                        <p class="text-base sm:text-lg md:text-xl">Contact us today to start your retirement journey!</p> 
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

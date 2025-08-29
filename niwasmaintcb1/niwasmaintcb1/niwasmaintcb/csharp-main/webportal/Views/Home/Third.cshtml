@@ -1,0 +1,61 @@
+﻿
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <style>
+        .hover-overlay:hover .overlay-content {
+            opacity: 1;
+        }
+    </style>
+</head>
+<div class="bg-white">
+    <div class="flex flex-col items-center justify-center p-4">
+        <!-- Pagination Container -->
+        <div class="flex overflow-x-auto space-x-4 w-full">
+            <!-- First Card -->
+            <div class="bg-white shadow-lg p-6 rounded-lg text-center flex-shrink-0 w-full md:w-1/3">
+                <h2 class="text-yellow-600 text-xl font-semibold mb-2">Our reach</h2>
+                <p class="text-4xl font-bold mb-2">1000+</p>
+                <p class="text-lg font-semibold mb-4">Clients and customers</p>
+                <div class="flex justify-center space-x-2 mb-4">
+                    <span class="w-3 h-3 bg-gray-300 rounded-full inline-block"></span>
+                    <span class="w-3 h-3 bg-gray-300 rounded-full inline-block"></span>
+                    <span class="w-3 h-3 bg-gray-300 rounded-full inline-block"></span>
+                    <span class="w-3 h-3 bg-gray-900 rounded-full inline-block"></span>
+                </div>
+                <button class="bg-yellow-500 text-white px-4 py-2 rounded-full">Get Started</button>
+            </div>
+            <!-- Second Card -->
+            <div class="relative flex-shrink-0 w-full md:w-1/3 hover-overlay">
+                <img alt="Two people working on laptops in a cafe" class="w-full h-full object-cover rounded-lg" height="300" src="https://storage.googleapis.com/a1aa/image/gS8RrUZuyLCwcdpbxWDZ_VpoaDQYR2Uxo03DYcEQ2GY.jpg" width="400" />
+                <div class="absolute inset-0 bg-yellow-600 bg-opacity-50 flex items-center justify-center rounded-lg overlay-content opacity-0 transition-opacity duration-300">
+                    <div class="text-center text-white">
+                        <h2 class="text-2xl font-bold">Taxation</h2>
+                        <p class="text-lg">Corporate</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Third Card -->
+            <div class="relative flex-shrink-0 w-full md:w-1/3">
+                <img alt="Person using a tablet in a modern workspace" class="w-full h-full object-cover rounded-lg" height="300" src="https://storage.googleapis.com/a1aa/image/3lykp_ddwH7lwxD6jHnA11pwTuSBGQLiRMLU1EXLTaQ.jpg" width="400" />
+            </div>
+        </div>
+        <!-- Pagination Dots -->
+        <div class="flex justify-center space-x-2 mt-4">
+            <button class="w-3 h-3 bg-gray-300 rounded-full" onclick="scrollToCard(0)"></button>
+            <button class="w-3 h-3 bg-gray-300 rounded-full" onclick="scrollToCard(1)"></button>
+            <button class="w-3 h-3 bg-gray-300 rounded-full" onclick="scrollToCard(2)"></button>
+        </div>
+    </div>
+
+    <script>
+        function scrollToCard(index) {
+            const container = document.querySelector('.overflow-x-auto');
+            const cardWidth = container.scrollWidth / container.children.length;
+            container.scrollTo({
+                left: cardWidth * index,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</div>

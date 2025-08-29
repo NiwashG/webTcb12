@@ -1,0 +1,148 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="about-section-two-wrapper">
+    <div class="container">
+        <div class="left-box"></div>
+
+        <div class="content-wrapper">
+            <img src="~/lib/Taximg1.jpg" alt="Above Box Image" class="image-box" />
+
+            <div class="text-section fade-in">
+                <h2 class="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-5">Our services include:</h2>
+                <ul class="list-disc pl-5 mb-4 text-sm sm:text-base md:text-lg space-y-1 sm:space-y-2">
+                    <li>Direct and Indirect Tax Advisory</li>
+                    <li>International Tax and Transfer Pricing Solutions</li>
+                    <li>GST Transition and Compliance</li>
+                    <li>Business Setup in India and Overseas</li>
+                    <li>Corporate Structuring and Transaction Advisory</li>
+                </ul>
+                <p class="mt-2 sm:mt-4 text-sm sm:text-base md:text-lg">Trust TCB to make tax management simpler, smarter, and aligned with your business goals.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .about-section-two-wrapper {
+        margin-top: 100px;
+        padding: 20px;
+    }
+
+    .about-section-two-wrapper .container {
+        max-width: 1440px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .about-section-two-wrapper .left-box {
+        position: absolute;
+        top: 100px;
+        left: 50px;
+        width: 300px;
+        height: 600px;
+        background-color: #CBBA4F;
+        z-index: -1;
+    }
+
+    .about-section-two-wrapper .content-wrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 50px;
+        justify-content: center;
+    }
+
+    .about-section-two-wrapper .image-box {
+        width: 400px;
+        max-width: 100%;
+        height: 500px;
+        object-fit: cover;
+        background-color: rgba(203, 186, 79, 0.6);
+        transition: transform 0.3s ease;
+        border-radius: 8px;
+    }
+
+    .about-section-two-wrapper .text-section {
+        max-width: 800px;
+        flex: 1;
+        padding: 40px 30px;
+        background-color: white;
+        border: 5px solid #CBBA4F;
+        border-radius: 8px;
+        font-family: 'Montserrat', sans-serif;
+        line-height: 1.5;
+        box-sizing: border-box;
+        transition: transform 0.3s ease;
+    }
+
+    .about-section-two-wrapper .image-box:hover,
+    .about-section-two-wrapper .text-section:hover {
+        transform: scale(1.02);
+    }
+
+    /* Animation */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeSlideUp 1s ease-out forwards;
+    }
+
+    @@keyframes fadeSlideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Tablets and small screens */
+    @@media (max-width: 1024px) {
+        .about-section-two-wrapper .left-box {
+            display: none;
+        }
+
+        .about-section-two-wrapper .content-wrapper {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .about-section-two-wrapper .text-section {
+            padding: 30px 20px;
+            width: 90%;
+        }
+
+        .about-section-two-wrapper .image-box {
+            height: auto;
+            max-height: 400px;
+        }
+    }
+
+    /* Mini iPads and phones */
+    @@media (max-width: 768px) {
+        .about-section-two-wrapper .text-section {
+            padding: 20px;
+            font-size: 15px;
+        }
+
+        .about-section-two-wrapper .image-box {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    /* Mobile screens */
+    @@media (max-width: 480px) {
+        .about-section-two-wrapper {
+            margin-top: 80px;
+        }
+
+        .about-section-two-wrapper .text-section {
+            font-size: 14px;
+            padding: 15px;
+        }
+    }
+</style>

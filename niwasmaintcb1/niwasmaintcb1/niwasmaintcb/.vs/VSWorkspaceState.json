@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\csharp-main",
+    "\\csharp-main\\webportal",
+    "\\csharp-main\\webportallibrary",
+    "\\csharp-main\\webportal\\images",
+    "\\csharp-main\\webportal\\Views",
+    "\\csharp-main\\webportal\\Views\\About"
+  ],
+  "SelectedNode": "\\csharp-main\\webportal\\Views\\About\\Fifth.cshtml",
+  "PreviewInSolutionExplorer": false
+}

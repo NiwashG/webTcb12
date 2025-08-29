@@ -1,0 +1,276 @@
+﻿
+@*     <style> *@
+@*         .body2 { *@
+        
+@*             margin: 0; *@
+@*            /* Optional: Background color for the whole page */ *@
+@*             display: flex; *@
+@*             justify-content: center; *@
+@*             align-items: center; *@
+@*             min-height: 100vh; *@
+@*         } *@
+
+@*         .container2 { *@
+@*             margin-top:200px; *@
+@*             display: flex; *@
+@*             max-width: 1280px; /* Adjust as needed */ *@
+@*             background-color: #fff; *@
+@*             border: 1px solid #CBBA4F; /* Optional: Border around the whole section */ *@
+@*         } *@
+
+@*         .image-container { *@
+@*             position: relative; *@
+@*             width: 40%; /* Adjust as needed */ *@
+@*             overflow: hidden; *@
+@*         } *@
+
+@*             .image-container img { *@
+@*                 display: block; *@
+@*                 width: 100%; *@
+@*                 height: auto; *@
+@*             } *@
+
+@*         .top-left-overlay { *@
+@*             position: absolute; *@
+@*             top: 0; *@
+@*             left: 0; *@
+@*             width: 40%; /* Match image container width */ *@
+@*             height: 15%; /* Adjust as needed */ *@
+@*             background-color: #e6e2af; /* Approximate color from the image */ *@
+@*             z-index: 1; /* Ensure it's above the image */ *@
+@*         } *@
+
+@*         .text-container { *@
+@*             width: 60%; /* Adjust as needed */ *@
+@*             padding: 30px; *@
+@*             box-sizing: border-box; *@
+@*             display: flex; *@
+@*             flex-direction: column; *@
+@*             justify-content: center; *@
+@*             border: 2px solid #e6e2af; /* Approximate border color */ *@
+@*             border-left: none; *@
+@*             position: relative; *@
+@*         } *@
+
+@*         .bottom-right-overlay { *@
+@*             position: absolute; *@
+@*             bottom: 10px; /* Adjust as needed */ *@
+@*             right: 10px; /* Adjust as needed */ *@
+@*             width: 60%; /* Match text container width */ *@
+@*             height: 15%; /* Adjust as needed */ *@
+@*             background-color: #e6e2af; /* Approximate color from the image */ *@
+@*             z-index: -1; /* Ensure it's behind the text container's border */ *@
+@*         } *@
+
+@*         .text-container p { *@
+@*             line-height: 1.6; *@
+@*             color: #333; /* Adjust text color as needed */ *@
+@*             margin-bottom: 15px; *@
+@*         } *@
+
+@*         /* Responsive adjustments */ *@
+@*         @@media (max-width: 768px) { *@
+@*             .container *@
+
+@*         { *@
+@*             flex-direction: column; *@
+@*         } *@
+
+@*         .image-container, .text-container { *@
+@*             width: 100%; *@
+@*         } *@
+
+@*         .top-left-overlay { *@
+@*             width: 100%; *@
+@*             height: auto; *@
+@*         } *@
+
+@*         .bottom-right-overlay { *@
+@*             width: 100%; *@
+@*             height: auto; *@
+@*             bottom: 0; *@
+@*             right: 0; *@
+@*         } *@
+
+@*         .text-container { *@
+@*             border-left: 2px solid #e6e2af; *@
+@*             border-top: none; *@
+@*         } *@
+
+@*         } *@
+@*     </style> *@
+@* <div class="body2"> *@
+@*     <div class="container2"> *@
+@*         <div class="image-container"> *@
+@*             <div class="top-left-overlay"></div> *@
+@*             <img src="~/lib/aboutimg2.jpg" alt="People walking into a building"> *@
+@*         </div> *@
+@*         <div class="text-container"> *@
+@*             <p>We firmly believe that it all starts with having a clear vision of your unique goals. With this clarity, we combine objective advice and experience-led execution to bring the collective vision to life. We offer every client true peace of mind. We define peace of mind as a deeply rooted confidence that comes from feeling in control and knowing your financial plan is built on a foundation of increasing self-knowledge and awareness. It is at this critical juncture - the intersection of proactive planning and peace of mind - that we believe our clients have the highest potential to realize their goals.</p> *@
+@*             <div class="bottom-right-overlay"></div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+
+<div class="about-section-two-wrapper">
+    <div class="container">
+        <div class="left-box"></div>
+
+        <img src="~/lib/aboutimg2.jpg" alt="Above Box Image" class="image-box" />
+
+        <div class="text-section fade-in">
+            We firmly believe that it all starts with having a clear vision of your unique goals. With this clarity, we combine objective advice and experience-led execution to bring the collective vision to life. We offer every client true peace of mind. We define peace of mind as a deeply rooted confidence that comes from feeling in control and knowing your financial plan is built on a foundation of increasing self-knowledge and awareness. It is at this critical juncture – the intersection of proactive planning and peace of mind – that we believe our clients have the highest potential to realize their goals.
+        </div>
+    </div>
+</div>
+<style>
+    .about-section-two-wrapper {
+        margin-top: 50px;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .about-section-two-wrapper .container {
+        position: relative;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .about-section-two-wrapper .image-box {
+        position: relative;
+        width: 400px;
+        height: 500px;
+        object-fit: cover;
+        display: block;
+        transition: all 0.3s ease;
+        background-color: rgba(203, 186, 79, 0.6);
+        margin: 0 auto;
+    }
+
+    .about-section-two-wrapper .left-box {
+        width: 300px;
+        height: 600px;
+        background-color: #CBBA4F;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: -1;
+    }
+
+    .about-section-two-wrapper .text-section {
+        flex: 1;
+        margin-top: 20px;
+        min-width: 300px;
+        padding: 40px;
+        border: 5px solid #CBBA4F;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        background-color: white;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+    }
+
+    .about-section-two-wrapper .image-box:hover,
+    .about-section-two-wrapper .text-section:hover {
+        transform: scale(1.02);
+    }
+
+    /* Animation */
+    .about-section-two-wrapper .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeSlideUp 1s ease-out forwards;
+    }
+
+    @@keyframes fadeSlideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive Styles */
+    @@media screen and (max-width: 1200px) {
+        .about-section-two-wrapper {
+            margin-top: 30px;
+        }
+
+        .about-section-two-wrapper .container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .about-section-two-wrapper .image-box {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+        }
+
+        .about-section-two-wrapper .text-section {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-section-two-wrapper .left-box {
+            display: none;
+        }
+    }
+
+    /* iPad Mini Portrait */
+    @@media screen and (min-width: 768px) and (max-width: 1024px) {
+        .about-section-two-wrapper {
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .about-section-two-wrapper .container {
+            gap: 20px;
+            padding: 15px;
+        }
+
+        .about-section-two-wrapper .image-box {
+            height: 350px;
+        }
+
+        .about-section-two-wrapper .text-section {
+            padding: 25px;
+            font-size: 16px;
+            border-width: 3px;
+        }
+    }
+
+    /* Mobile Devices */
+    @@media screen and (max-width: 767px) {
+        .about-section-two-wrapper {
+            padding: 10px;
+            margin-top: 15px;
+            min-height: auto;
+        }
+
+        .about-section-two-wrapper .container {
+            gap: 15px;
+            padding: 10px;
+        }
+
+        .about-section-two-wrapper .image-box {
+            height: 300px;
+        }
+
+        .about-section-two-wrapper .text-section {
+            padding: 20px;
+            font-size: 15px;
+            border-width: 2px;
+        }
+    }
+</style>

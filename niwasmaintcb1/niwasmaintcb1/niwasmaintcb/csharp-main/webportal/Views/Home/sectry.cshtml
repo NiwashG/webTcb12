@@ -1,0 +1,189 @@
+﻿<head>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .body1 {
+            margin: 0;
+            background-color: white;
+         
+        }
+
+        .left-div {
+            position: relative;
+            top: 0;
+            left: 1010px;
+            width: 500px;
+            height: 650px;
+            background-color: #cbba4f;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .card-container {
+            position: absolute;
+            top: 850px;
+            left: 700px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .card {
+            width: 550px;
+            height: 150px;
+            background-color: #fff;
+            border: 2px solid #cbba4f;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            padding: 20px;
+            gap: 20px;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .card:hover {
+                transform: scale(1.05);
+                background-color: #fdf9e1; /* Light yellow tint */
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            }
+
+        @@keyframes fadeInUp {
+            from
+
+        {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        }
+
+        .text-section {
+            position: absolute;
+            top: 800px;
+            left: 98px;
+            width: 521px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .services-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            margin-top: 100px;
+            color: #cbba4f;
+        }
+
+        .why-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 44px;
+            margin-top: 30px;
+        }
+
+        .description-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        /* Responsive styles */
+        @@media screen and (max-width: 1024px) {
+            .left-div
+
+        {
+            position: static;
+            width: 100%;
+            height: 300px;
+        }
+
+        .text-section {
+            position: static;
+            padding: 20px;
+            width: auto;
+            text-align: center;
+        }
+
+        .card-container {
+            position: static;
+            padding: 20px;
+            align-items: center;
+        }
+
+        .card {
+            width: 90%;
+        }
+
+        }
+
+        @@media screen and (max-width: 600px) {
+            .why-heading
+
+        {
+            font-size: 32px;
+        }
+
+        .description-text {
+            font-size: 16px;
+        }
+
+        .card {
+            flex-direction: column;
+            height: auto;
+            text-align: center;
+        }
+
+            .card i {
+                margin-right: 0;
+            }
+
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<div class="body1">
+    <div class="left-div"></div>
+
+    <div class="text-section">
+        <h4 class="services-heading">Services</h4>
+        <h1 class="why-heading">Why choose us</h1>
+        <p class="description-text">
+            Our financial services are designed to help you achieve your goals with confidence.
+            We combine personalized attention with expert advice to create solutions tailored just for you.
+        </p>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <i class="fas fa-user-shield text-yellow-600 text-2xl"></i>
+            <div>
+                <h3 class="text-xl font-bold">Personalized Analysis</h3>
+                <p class="text-gray-600">Thorough analysis of your unique personal <br />risk profile and financial needs.</p>
+            </div>
+        </div>
+        <div class="card">
+            <i class="fas fa-cogs text-yellow-600 text-2xl"></i>
+            <div>
+                <h3 class="text-xl font-bold">Tailor made solutions</h3>
+                <p class="text-gray-600">Specific options and recommendations for<br /> strengthening your financial stature.</p>
+            </div>
+        </div>
+        <div class="card">
+            <i class="fas fa-users text-yellow-600 text-2xl"></i>
+            <div>
+                <h3 class="text-xl font-bold">Experienced Experts</h3>
+                <p class="text-gray-600">Get the best advice from young yet<br /> experienced and talented advisors, who have <br /> expertise in financial domains.</p>
+            </div>
+        </div>
+    </div>
+</div>

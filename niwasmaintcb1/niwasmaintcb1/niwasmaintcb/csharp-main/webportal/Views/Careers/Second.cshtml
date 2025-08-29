@@ -1,0 +1,125 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<div class="about-section-two-wrapper">
+    <div class="container">
+        <div class="left-box"></div>
+
+        <img src="~/lib/aboutimg2.jpg" alt="Above Box Image" class="image-box" />
+
+        <div class="text-section fade-in">
+            <h2 class="text-xl font-bold mb-4">Internship</h2>
+            <p class="mb-4">
+                We’re all about “the New,”— new ideas, new technology, new solutions and new talent.
+                We give young professionals the opportunity to drive change with cutting-edge technology.
+            </p>
+            <p>
+                Jump in immediately and work where you’ll have real responsibility. Throughout the 10 to 12-week program,
+                be recognized for the work you do and the talent you bring, empowered to put your unique ideas to the test
+                and impassioned by the difference you’ll make.
+            </p>
+        </div>
+    </div>
+</div>
+<style>
+    .about-section-two-wrapper {
+        margin-top: 100px; /* Added space below hero */
+    }
+
+        .about-section-two-wrapper .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .about-section-two-wrapper .image-box {
+            position: absolute;
+            top: 50px;
+            left: 120px;
+            width: 400px;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: all 0.3s ease;
+            background-color: rgba(203, 186, 79, 0.6); /* yellow color with 60% opacity */
+        }
+
+
+        .about-section-two-wrapper .left-box {
+            width: 300px;
+            height: 600px;
+            margin-top: 150px;
+            margin-left: 120px;
+            background-color: #CBBA4F;
+        }
+
+        .about-section-two-wrapper .text-section {
+            position: absolute;
+            top: 50px;
+            left: 520px;
+            width: 870px;
+            height: 500px;
+            padding: 100px 20px 20px 20px;
+            border: 5px solid #CBBA4F;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            line-height: 1.5;
+            background-color: white;
+            box-sizing: border-box;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+            .about-section-two-wrapper .image-box:hover,
+            .about-section-two-wrapper .text-section:hover {
+                transform: scale(1.02);
+            }
+
+        /* Animation */
+        .about-section-two-wrapper .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeSlideUp 1s ease-out forwards;
+        }
+
+    @@keyframes fadeSlideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @@media screen and (max-width: 1024px) {
+        .about-section-two-wrapper .image-box, .about-section-two-wrapper .text-section {
+            position: static;
+            width: 90%;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .about-section-two-wrapper .text-section {
+            border-width: 3px;
+            padding: 20px;
+        }
+
+        .about-section-two-wrapper .left-box {
+            display: none;
+        }
+
+        .about-section-two-wrapper .container {
+            height: auto;
+            margin-top: 200px;
+            padding: 20px 0;
+        }
+    }
+</style>

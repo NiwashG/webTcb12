@@ -1,0 +1,143 @@
+﻿
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat';
+            background: #f9f9f9;
+        }
+
+        .carousel-wrapper {
+            padding: 80px 20px;
+        }
+
+        h1.carousel-heading {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight:500;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .carousel-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.8s ease-in-out;
+            gap: 20px;
+        }
+
+        .carousel-slide {
+            flex: 0 0 320px;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+            opacity: 0.6;
+            transform: scale(0.9);
+        }
+
+            .carousel-slide.active {
+                opacity: 1;
+                transform: scale(1.05);
+                z-index: 2;
+            }
+
+            .carousel-slide img {
+                width: 100%;
+                height: 450px;
+                object-fit: cover;
+                border-radius: 15px;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            }
+
+        /* Responsive tweaks */
+        @@media (max-width: 1024px) {
+            .carousel-slide
+
+        {
+            flex: 0 0 280px;
+        }
+
+        .carousel-slide img {
+            height: 400px;
+        }
+
+        }
+
+        @@media (max-width: 768px) {
+            .carousel-slide
+
+        {
+            flex: 0 0 220px;
+        }
+
+        .carousel-slide img {
+            height: 350px;
+        }
+
+        }
+
+        @@media (max-width: 480px) {
+            .carousel-slide
+
+        {
+            flex: 0 0 180px;
+        }
+
+        .carousel-slide img {
+            height: 300px;
+        }
+
+        h1.carousel-heading {
+            font-size: 1.8rem;
+        }
+
+        }
+    </style>
+<!-- 
+    <div class="carousel-wrapper">
+        <h1 class="carousel-heading">Star Performers</h1>
+
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="carousel-slide"><img src="https://www.thecapitalbox.com/images/Tanushree.jpg" alt="Tanushree" /></div>
+                <div class="carousel-slide"><img src="https://www.thecapitalbox.com/images/tanvi.jpg" alt="Tanvi" /></div>
+                <div class="carousel-slide"><img src="https://www.thecapitalbox.com/images/Sachin.jpg" alt="Sachin" /></div>
+                <div class="carousel-slide"><img src="https://www.thecapitalbox.com/images/Divya.jpg" alt="Divya" /></div>
+                <div class="carousel-slide"><img src="https://www.thecapitalbox.com/images/INDRA.jpg" alt="Indra" /></div>
+            </div>
+        </div>
+    </div> -->
+
+    <script>
+        const slides = document.querySelectorAll(".carousel-slide");
+        const track = document.querySelector(".carousel-track");
+        let currentIndex = 0;
+
+        function updateCarousel() {
+          slides.forEach(slide => slide.classList.remove("active"));
+          slides[currentIndex].classList.add("active");
+
+          const slideWidth = slides[0].offsetWidth + 20;
+          const trackOffset = -(currentIndex * slideWidth) + (track.offsetWidth / 2 - slideWidth / 2);
+          track.style.transform = `translateX(${trackOffset}px)`;
+        }
+
+        function nextSlide() {
+          currentIndex = (currentIndex + 1) % slides.length;
+          updateCarousel();
+        }
+
+        setInterval(nextSlide, 3000);
+        window.addEventListener("load", updateCarousel);
+        window.addEventListener("resize", updateCarousel);
+    </script>
+

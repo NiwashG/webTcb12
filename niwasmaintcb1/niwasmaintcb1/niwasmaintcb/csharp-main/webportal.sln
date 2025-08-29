@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webportal", "webportal\webportal.csproj", "{0D66057B-79ED-4A07-AED8-A05835494247}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "webportallibrary", "webportallibrary\webportallibrary.csproj", "{C71B0271-6E42-4262-806B-D7D282144993}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0D66057B-79ED-4A07-AED8-A05835494247}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0D66057B-79ED-4A07-AED8-A05835494247}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0D66057B-79ED-4A07-AED8-A05835494247}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0D66057B-79ED-4A07-AED8-A05835494247}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C71B0271-6E42-4262-806B-D7D282144993}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C71B0271-6E42-4262-806B-D7D282144993}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C71B0271-6E42-4262-806B-D7D282144993}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C71B0271-6E42-4262-806B-D7D282144993}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D7809BCC-DBE1-40FF-9639-17CCD3F65ADF}
+	EndGlobalSection
+EndGlobal

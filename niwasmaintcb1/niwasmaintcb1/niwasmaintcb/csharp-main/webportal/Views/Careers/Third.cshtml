@@ -1,0 +1,125 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Font and Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    montserrat: ['Montserrat', 'sans-serif'],
+                },
+                colors: {
+                    gold: '#CBBA4F',
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 1s ease-out forwards;
+    }
+</style>
+
+<!-- Main Component -->
+<div class="min-h-screen bg-white font-montserrat px-6 py-10">
+    <div class="max-w-5xl mx-auto border border-gold rounded-2xl shadow-lg p-6 bg-white animate-fade-in">
+        <h1 class="text-3xl font-bold text-black mb-2">Current Opening</h1>
+        <span class="inline-block bg-gold text-white text-sm font-semibold px-3 py-1 rounded-full mb-4">
+            Service Desk Analyst
+        </span>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Job Summary -->
+            <div>
+                <h2 class="text-xl font-semibold mb-3 text-black">Job Overview</h2>
+                <p class="text-gray-700"><strong>CTC:</strong> ₹ 300000 - ₹ 400000 per Annum</p>
+                <p class="text-gray-700"><strong>Probation:</strong> ₹ 18000/- for first 3 months</p>
+                <p class="text-gray-700"><strong>No. of Positions:</strong> 30</p>
+                <p class="text-gray-700"><strong>Location:</strong> Pan India (1 year WFH), Gurgaon Office (post WFH)</p>
+                <p class="text-gray-700"><em>Note: Be ready to move as required.</em></p>
+            </div>
+
+            <!-- Job Description with Show More -->
+            <div>
+                <h2 class="text-xl font-semibold mb-3 text-black">Job Description</h2>
+                <p class="text-gray-800 leading-relaxed text-base">
+                    Service Desk Analyst – Provide technical support. Help resolve customers' technical problems via email, phone & web platform.
+                    If you thrive in a dynamic, collaborative workplace, this company provides an environment where you'll be challenged and inspired every single day.
+                    <span id="dots">...</span>
+                    <span id="more" class="hidden">
+                        <br><br>
+                        <strong>Key Responsibilities:</strong>
+                        <ul class="list-disc pl-6 mt-2 space-y-1 text-gray-700">
+                            <li>Communicate with internal users to resolve issues via calls, tickets, or remote tools.</li>
+                            <li>Basic troubleshooting of systems, software, and hardware.</li>
+                            <li>Install/configure basic software like Outlook, VPNs, printers, and endpoint tools.</li>
+                            <li>Perform hardware-related tasks: cable replacement, LAN ports, docking stations, etc.</li>
+                            <li>Manage file shares, reset passwords, and monitor system access like AD, VPN, SharePoint.</li>
+                            <li>Document SOPs, update technical manuals, and maintain a knowledge base.</li>
+                            <li>Support employee onboarding/offboarding processes.</li>
+                            <li>Coordinate with other tech teams to escalate unresolved issues.</li>
+                            <li>Contribute to patching and compliance activities.</li>
+                        </ul>
+                         <div id="extraContent" style="display: none;">
+        <br>
+        <strong>Required Skills:</strong>
+        <ul class="list-disc pl-6 mt-2 text-gray-700">
+            <li>Good communication and confidence when dealing with internal/external stakeholders.</li>
+            <li>Strong technical and problem-solving abilities.</li>
+            <li>Attention to detail and accuracy.</li>
+            <li>Flexible, reliable, and articulate.</li>
+            <li>Ability to manage time and handle workload efficiently.</li>
+            <li>Motivated self-starter with a desire to grow.</li>
+        </ul>
+        <br>
+        <strong>Qualifications:</strong><br>
+        • CCNA and CCNP certifications are a plus.<br>
+        <strong>Eligible Streams:</strong> BCA / MCA
+    </div>
+                </p>
+              <button onclick="toggleExtraContent()" id="showMoreBtn"
+        class="mt-4 text-gold hover:underline font-semibold focus:outline-none">
+        Show More
+    </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Show More Script -->
+<script>
+    function toggleExtraContent() {
+        const extraContent = document.getElementById("extraContent");
+        const btn = document.getElementById("showMoreBtn");
+
+        if (extraContent.style.display === "none") {
+            extraContent.style.display = "block";
+            btn.textContent = "Show Less";
+        } else {
+            extraContent.style.display = "none";
+            btn.textContent = "Show More";
+        }
+    }
+</script>

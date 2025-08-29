@@ -1,0 +1,496 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+<div class="contact-form-wrapper">
+    <div class="contact-container">
+        <div class="map-container">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.9008364597387!2d77.05124177599183!3d28.461814189597306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d18efdc5dd44f%3A0xb4c69a4b02291c3!2sSouth%20City%20I%2C%20Sector%2041%2C%20Gurugram%2C%20Haryana%20122001!5e0!3m2!1sen!2sin!4v1713701359882!5m2!1sen!2sin"
+                class="google-map"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div class="form-container">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="success-message">
+                    <p>@TempData["SuccessMessage"]</p>
+                </div>
+            }
+
+            <form id="contactForm" action="/Contact/SubmitForm" method="post">
+                @Html.AntiForgeryToken()
+
+                @if (!ViewContext.ModelState.IsValid)
+                {
+                    <div class="validation-summary">
+                        <div class="text-danger">@Html.ValidationSummary()</div>
+                    </div>
+                }
+
+                <div class="form-group">
+                    <label for="Name">Name:</label>
+                    <input type="text" id="Name" name="Name" required class="form-control">
+                    <span class="text-danger">@Html.ValidationMessage("Name")</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Email">Email:</label>
+                    <input type="email" id="Email" name="Email" required class="form-control">
+                    <span class="text-danger">@Html.ValidationMessage("Email")</span>
+                </div>
+
+                <div class="form-group subject-field">
+                    <label for="Subject">Subject:</label>
+                    <input type="text" id="Subject" name="Subject" class="form-control">
+                    <span class="text-danger">@Html.ValidationMessage("Subject")</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="Message">Message:</label>
+                    <textarea id="Message" name="Message" rows="3" class="form-control" required></textarea>
+                    <span class="text-danger">@Html.ValidationMessage("Message")</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Send</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .contact-form-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+        margin-top: 120px;
+    }
+
+    @@media screen and (min-width: 640px) {
+        .contact-form-wrapper {
+            padding: 40px 20px;
+            margin-top: 140px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        .contact-form-wrapper {
+            padding: 60px 20px;
+            margin-top: 160px;
+        }
+    }
+
+    .contact-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 1200px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #fff;
+        border: 1px solid #CBBA4F;
+    }
+
+    @@media screen and (min-width: 768px) {
+        .contact-container {
+            flex-direction: row;
+        }
+    }
+
+    .map-container {
+        flex: 1;
+        position: relative;
+        height: 200px;
+        background-color: #CBBA4F;
+    }
+
+    @@media screen and (min-width: 640px) {
+        .map-container {
+            height: 300px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        .map-container {
+            height: 400px;
+        }
+    }
+
+    @@media screen and (min-width: 1024px) {
+        .map-container {
+            height: 600px;
+        }
+    }
+
+    .google-map {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .form-container {
+        flex: 1;
+        padding: 20px;
+        background-color: #ffffff;
+        border-top: 3px solid #CBBA4F;
+        border-radius: 0 0 10px 10px;
+    }
+
+    @@media screen and (min-width: 768px) {
+        .form-container {
+            border-top: none;
+            border-left: 5px solid #CBBA4F;
+            border-radius: 0 10px 10px 0;
+        }
+    }
+
+    @@media screen and (min-width: 640px) {
+        .form-container {
+            padding: 30px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        .form-container {
+            padding: 40px;
+        }
+    }
+
+    #contactForm {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    @@media screen and (min-width: 640px) {
+        #contactForm {
+            gap: 16px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        #contactForm {
+            gap: 20px;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    @@media screen and (min-width: 640px) {
+        .form-group {
+            gap: 6px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        .form-group {
+            gap: 8px;
+        }
+    }
+
+    label {
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+    }
+
+    @@media screen and (min-width: 640px) {
+        label {
+            font-size: 15px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        label {
+            font-size: 16px;
+        }
+    }
+
+    .form-control {
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    @@media screen and (min-width: 640px) {
+        .form-control {
+            padding: 10px 14px;
+            font-size: 15px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        .form-control {
+            padding: 12px 16px;
+            font-size: 16px;
+        }
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #CBBA4F;
+        box-shadow: 0 0 0 2px rgba(203, 186, 79, 0.2);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    @@media screen and (min-width: 640px) {
+        textarea.form-control {
+            min-height: 100px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        textarea.form-control {
+            min-height: 120px;
+        }
+    }
+
+    .submit-btn {
+        margin-top: 8px;
+        padding: 10px 16px;
+        background-color: #CBBA4F;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        width: 100%;
+        max-width: 120px;
+    }
+
+    @@media screen and (min-width: 640px) {
+        .submit-btn {
+            margin-top: 10px;
+            padding: 12px 18px;
+            font-size: 15px;
+            max-width: 130px;
+        }
+    }
+
+    @@media screen and (min-width: 768px) {
+        .submit-btn {
+            padding: 14px 20px;
+            font-size: 16px;
+            max-width: 150px;
+        }
+    }
+
+    .submit-btn:hover {
+        background-color: #A99A3F;
+    }
+
+    .success-message {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        border: 1px solid #c3e6cb;
+    }
+
+    .validation-summary {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        border: 1px solid #f5c6cb;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .map-loading {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        background-color: #f9f9f9;
+        color: #666;
+    }
+
+    .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #CBBA4F;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 10px;
+    }
+
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive styles */
+    @@media screen and (max-width: 1200px) {
+        .contact-container {
+            max-width: 95%;
+        }
+    }
+
+    @@media screen and (max-width: 992px) {
+        .contact-container {
+            flex-direction: column;
+            max-width: 90%;
+        }
+
+        .map-container {
+            height: 350px;
+        }
+
+        .form-container {
+            border-left: none;
+            border-top: 5px solid #CBBA4F;
+            border-radius: 0 0 10px 10px;
+        }
+    }
+
+    @@media screen and (max-width: 768px) {
+        .contact-form-wrapper {
+            padding: 40px 15px;
+            margin-top: 120px;
+        }
+
+        .map-container {
+            height: 350px;
+        }
+
+        .form-container {
+            padding: 30px 25px;
+        }
+
+        label {
+            font-size: 15px;
+        }
+
+        .form-control {
+            padding: 10px 14px;
+            font-size: 15px;
+        }
+    }
+
+    @@media screen and (max-width: 480px) {
+        .contact-form-wrapper {
+            padding: 30px 10px;
+            margin-top: 100px;
+        }
+
+        .contact-container {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+
+        .map-container {
+            height: 250px;
+        }
+
+        .form-container {
+            padding: 25px 20px;
+        }
+
+        #contactForm {
+            gap: 15px;
+        }
+
+        .form-group {
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            padding: 12px 20px;
+            font-size: 15px;
+        }
+    }
+
+    /* Special styles for 755x499 viewport */
+    @@media screen and (max-width: 800px) and (max-height: 500px) {
+        .contact-form-wrapper {
+            padding: 15px 10px;
+            margin-top: 90px;
+        }
+
+        .map-container {
+            height: 150px;
+        }
+
+        .form-container {
+            padding: 15px;
+        }
+
+        #contactForm {
+            gap: 8px;
+        }
+
+        .form-group {
+            gap: 3px;
+        }
+
+        label {
+            font-size: 12px;
+        }
+
+        .form-control {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        textarea.form-control {
+            min-height: 60px;
+        }
+
+        .submit-btn {
+            padding: 8px 15px;
+            font-size: 12px;
+            max-width: 100px;
+            margin-top: 5px;
+        }
+
+        /* Hide subject field at this viewport size */
+        .subject-field {
+            display: none;
+        }
+    }
+</style>

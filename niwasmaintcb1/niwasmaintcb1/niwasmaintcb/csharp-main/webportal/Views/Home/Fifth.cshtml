@@ -1,0 +1,157 @@
+﻿
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        montserrat: ['Montserrat', 'sans-serif']
+                    },
+                    colors: {
+                        primary: '#CBBA4F',
+                        primaryDark: '#BBA635'
+                    }
+                }
+            }
+        }
+    </script>
+
+
+<div class="font-montserrat bg-white">
+    <div class="flex items-center justify-center py-16 px-4">
+        <div class="bg-primary p-6 rounded-2xl shadow-xl w-full max-w-screen-lg transition-all duration-500">
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <div class="text-center mb-10">
+                    <h2 class="text-primary text-xl font-semibold tracking-wide">Testimonial</h2>
+                    <h1 class="text-4xl font-bold text-black mt-2">Happy Clients</h1>
+                </div>
+
+                <!-- Carousel Container -->
+                <div id="testimonialCarousel" class="overflow-hidden">
+                    <div class="flex transition-transform duration-700 ease-in-out" id="carouselSlides">
+
+                        <!-- Slide 1 -->
+                        <div class="flex flex-wrap justify-center md:justify-between w-full shrink-0 gap-6">
+                            <!-- Testimonial Card -->
+                            <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-[48%] lg:w-[30%] transform transition duration-500 hover:scale-105 hover:shadow-xl">
+                                <p class="text-gray-800 mb-4">
+                                    A place where you find better opportunities of Investment. Comfortable and helping environment
+                                </p>
+                                <div class="flex items-center">
+                                    <img src="https://www.thecapitalbox.com/images/Amitdubey.jpg" alt="Amit Dubey" class="w-12 h-12 rounded-full mr-4 transform transition duration-300 hover:scale-110" />
+                                    <div>
+                                        <p class="font-bold text-black">Amit Dubey</p>
+                                        <p class="text-gray-600">Marketing Manager</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-[48%] lg:w-[30%] transform transition duration-500 hover:scale-105 hover:shadow-xl">
+                                <p class="text-gray-800 mb-4">
+                                    They help me with different investments avenues to achieve my finance goals. Personalized consultation really worked!
+                                </p>
+                                <div class="flex items-center">
+                                    <img src="https://www.thecapitalbox.com/images/jyoti.jpg" alt="Jyoti Dhankar" class="w-12 h-12 rounded-full mr-4 transform transition duration-300 hover:scale-110" />
+                                    <div>
+                                        <p class="font-bold text-black">Jyoti Dhankar</p>
+                                        <p class="text-gray-600">HR - Air India</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-[48%] lg:w-[30%] transform transition duration-500 hover:scale-105 hover:shadow-xl">
+                                <p class="text-gray-800 mb-4">
+                                    TCB is a reliable firm when you are looking for tax savings and investments.
+                                </p>
+                                <div class="flex items-center">
+                                    <img src="https://www.thecapitalbox.com/images/rameezkhan.jpg" alt="Rameez Khan" class="w-12 h-12 rounded-full mr-4 transform transition duration-300 hover:scale-110" />
+                                    <div>
+                                        <p class="font-bold text-black">Rameez Khan</p>
+                                        <p class="text-gray-600">Asst. Manager - Genpact</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="flex flex-wrap justify-center md:justify-between w-full shrink-0 gap-6">
+                            <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-[48%] lg:w-[30%] transform transition duration-500 hover:scale-105 hover:shadow-xl">
+                                <p class="text-gray-800 mb-4">
+                                    Excellent advisory service and great support. Highly recommended!
+                                </p>
+                                <div class="flex items-center">
+                                    <img src="https://www.thecapitalbox.com/images/rupendertomar.jpg" alt="Rupendra Tomar" class="w-12 h-12 rounded-full mr-4 transform transition duration-300 hover:scale-110" />
+                                    <div>
+                                        <p class="font-bold text-black">Rupendra Tomar</p>
+                                        <p class="text-gray-600">Teacher</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-[48%] lg:w-[30%] transform transition duration-500 hover:scale-105 hover:shadow-xl">
+                                <p class="text-gray-800 mb-4">
+                                    Professional and trustworthy. The team helped me get great returns.
+                                </p>
+                                <div class="flex items-center">
+                                    <img src="https://www.thecapitalbox.com/images/poojaBatra.jpg" alt="Pooja Bhatra" class="w-12 h-12 rounded-full mr-4 transform transition duration-300 hover:scale-110" />
+                                    <div>
+                                        <p class="font-bold text-black">Pooja Bhatra</p>
+                                        <p class="text-gray-600">Advocate- Delhi high Court</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-xl shadow-md w-full sm:w-[48%] lg:w-[30%] transform transition duration-500 hover:scale-105 hover:shadow-xl">
+                                <p class="text-gray-800 mb-4">
+                                    Good customer service and impressive financial strategies.
+                                </p>
+                                <div class="flex items-center">
+                                    <img src="https://placehold.co/40x40" alt="Sana Sheikh" class="w-12 h-12 rounded-full mr-4 transform transition duration-300 hover:scale-110" />
+                                    <div>
+                                        <p class="font-bold text-black">Sana Sheikh</p>
+                                        <p class="text-gray-600">Investor</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <span id="dot1" class="w-4 h-4 bg-gray-400 rounded-full cursor-pointer hover:bg-primary transition-all duration-300 shadow-sm"></span>
+                    <span id="dot2" class="w-4 h-4 bg-gray-300 rounded-full cursor-pointer hover:bg-primary transition-all duration-300 shadow-sm"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto Slide Script -->
+<script>
+  const carousel = document.getElementById('carouselSlides');
+  const dot1 = document.getElementById('dot1');
+  const dot2 = document.getElementById('dot2');
+  let slideIndex = 0;
+
+  function updateCarousel(index) {
+    slideIndex = index;
+    carousel.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+    dot1.classList.toggle('bg-gray-400', slideIndex === 0);
+    dot2.classList.toggle('bg-gray-400', slideIndex === 1);
+    dot1.classList.toggle('bg-gray-300', slideIndex !== 0);
+    dot2.classList.toggle('bg-gray-300', slideIndex !== 1);
+  }
+
+  // Auto slide
+  const autoSlide = setInterval(() => {
+    updateCarousel((slideIndex + 1) % 2);
+  }, 5000);
+
+  // Manual dot click
+  dot1.addEventListener('click', () => updateCarousel(0));
+  dot2.addEventListener('click', () => updateCarousel(1));
+</script>
+
+</div>

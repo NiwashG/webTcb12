@@ -1,0 +1,153 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Font and Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+<!-- Custom Font Config -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    montserrat: ['Montserrat', 'sans-serif'],
+                },
+                colors: {
+                    gold: '#CBBA4F',
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 1s ease-out forwards;
+    }
+</style>
+
+<!-- Main Component -->
+<div class="flex justify-center items-center min-h-screen bg-white font-montserrat px-4">
+    <div class="flex flex-col md:flex-row items-start md:gap-10 w-full max-w-7xl">
+
+        <!-- Left Side - Text links (Moved from right to left) -->
+         <div class="w-full md:w-1/3 mt-10 md:mt-0 pl-4 sm:pl-6 md:pl-10 lg:pl-14 animate-fade-in">
+            <h2 class="text-lg sm:text-xl md:text-2xl font-bold mb-4 text-gold">Consultations</h2>
+            <ul class="space-y-3">
+                <!-- Item 1 -->
+                <li onclick="toggleText(this)" class="flex flex-col border-b pb-2 cursor-pointer group transition-all duration-300 ease-in-out hover:text-[#CBBA4F]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm sm:text-base md:text-lg">Taxation</span>
+                        <i class="fas fa-chevron-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                    <div class="details hidden mt-2 text-xs sm:text-sm md:text-base text-black bg-yellow-50 p-2 rounded-md">
+                        Taxation is a term for when a taxing authority levies obligations.
+                    </div>
+                </li>
+
+                <!-- Item 2 -->
+                <li onclick="toggleText(this)" class="flex flex-col border-b pb-2 cursor-pointer group transition-all duration-300 ease-in-out hover:text-[#CBBA4F]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm sm:text-base md:text-lg">Business Tax</span>
+                        <i class="fas fa-chevron-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                    <div class="details hidden mt-2 text-xs sm:text-sm md:text-base text-black bg-yellow-50 p-2 rounded-md">
+                        Business growth needs strategic planning and clarity in taxes.
+                    </div>
+                </li>
+
+                <!-- Item 3 -->
+                <li onclick="toggleText(this)" class="flex flex-col border-b pb-2 cursor-pointer group transition-all duration-300 ease-in-out hover:text-[#CBBA4F]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm sm:text-base md:text-lg">Personal Funds</span>
+                        <i class="fas fa-chevron-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                    <div class="details hidden mt-2 text-xs sm:text-sm md:text-base text-black bg-yellow-50 p-2 rounded-md">
+                        Manage your savings smartly for future financial security always.
+                    </div>
+                </li>
+
+                <!-- Item 4 -->
+                <li onclick="toggleText(this)" class="flex flex-col border-b pb-2 cursor-pointer group transition-all duration-300 ease-in-out hover:text-[#CBBA4F]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm sm:text-base md:text-lg">Insurance</span>
+                        <i class="fas fa-chevron-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                    <div class="details hidden mt-2 text-xs sm:text-sm md:text-base text-black bg-yellow-50 p-2 rounded-md">
+                        Insurance shields you from financial uncertainty and sudden risks.
+                    </div>
+                </li>
+
+                <!-- Item 5 -->
+                <li onclick="toggleText(this)" class="flex flex-col border-b pb-2 cursor-pointer group transition-all duration-300 ease-in-out hover:text-[#CBBA4F]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm sm:text-base md:text-lg">Mutual Funds</span>
+                        <i class="fas fa-chevron-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                    <div class="details hidden mt-2 text-xs sm:text-sm md:text-base text-black bg-yellow-50 p-2 rounded-md">
+                        Diversify your investments wisely through mutual fund planning.
+                    </div>
+                </li>
+
+                <!-- Item 6 -->
+                <li onclick="toggleText(this)" class="flex flex-col border-b pb-2 cursor-pointer group transition-all duration-300 ease-in-out hover:text-[#CBBA4F]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm sm:text-base md:text-lg">SIPs</span>
+                        <i class="fas fa-chevron-right transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                    <div class="details hidden mt-2 text-xs sm:text-sm md:text-base text-black bg-yellow-50 p-2 rounded-md">
+                        Start small, grow big with disciplined Systematic Investment Planning.
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <script>
+            function toggleText(element) {
+                const detailBox = element.querySelector('.details');
+                const allBoxes = document.querySelectorAll('.space-y-3 .details');
+
+                allBoxes.forEach(box => {
+                    if (box !== detailBox) box.classList.add('hidden');
+                });
+
+                detailBox.classList.toggle('hidden');
+            }
+        </script>
+
+        <!-- Right Side - Image and Overlay (Moved from left to right) -->
+        <div class="relative w-full md:w-2/3">
+            <img alt="Background" class="w-full h-auto rounded-xl" src="~/lib/aboutimg3.jpg" />
+
+            <!-- Yellow overlay -->
+            <div class="absolute top-6 left-6 w-[90%] h-[85%] bg-[#CBBA4F] bg-opacity-75 rounded-lg flex items-center justify-center p-4 sm:p-6 transition duration-300 ease-in-out hover:scale-[1.01]">
+                <div class="text-black font-semibold leading-relaxed">
+                    <p class="text-base sm:text-lg md:text-xl">Tax Services- Advantages TCB</p>
+                    <ul class="list-disc pl-4 sm:pl-5 mt-2 space-y-1 text-xs sm:text-sm md:text-base">
+                        <li>TCB is the world's fastest network of audit, tax and consulting firms</li>
+                        <li>TCB in India is consistently growing in India</li>
+                        <li>Extensive experience in advisory, tax and accounting matters across various sectors</li>
+                        <li>Dedicated team of highly qualified, experienced and trained professionals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

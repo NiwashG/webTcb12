@@ -1,0 +1,17 @@
+# Ignore Visual Studio cache/temp files
+.vs/
+*.user
+*.suo
+
+# Ignore build results
+bin/
+obj/
+
+# Ignore logs and other temp files
+*.log
+*.tmp
+*.cache
+
+# Solution-specific user settings
+*.csproj.user
+*.sln.docstates
